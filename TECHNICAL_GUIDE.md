@@ -88,7 +88,7 @@ detection.
 
 - `int:value:<percent>`, which dunst draws as a progress bar;
 - `string:x-dunst-stack-tag:sabrebat`, so a new notification replaces the previous one;
-- `string:hlcolor` and `string:frcolor`, the level colour for the bar and the frame;
+- `string:hlcolor` and `string:frcolor`, the level color for the bar and the frame;
 - urgency `low` above 50 %, `normal` down to 11 % and `critical` at 10 % or less.
 
 The icon is an SVG written once per level to `$XDG_CACHE_HOME/sabrebat/` (default
