@@ -42,7 +42,7 @@ The notification on a Nord-themed dunst: the icon fills up and changes color wit
 | --- | --- |
 | Arch Linux (AUR) | [sabrebat](https://aur.archlinux.org/packages/sabrebat) |
 | PyPI | [SabreBat](https://pypi.org/project/SabreBat/) |
-| GitHub release | [Wheel (v0.2.0)](https://github.com/Evilchuck666/SabreBat/releases/download/v0.2.0/sabrebat-0.2.0-py3-none-any.whl) · [Source archive](https://github.com/Evilchuck666/SabreBat/releases/download/v0.2.0/sabrebat-0.2.0.tar.gz) · [All downloads](https://github.com/Evilchuck666/SabreBat/releases/latest) |
+| GitHub release | [Wheel (v0.2.1)](https://github.com/Evilchuck666/SabreBat/releases/download/v0.2.1/sabrebat-0.2.1-py3-none-any.whl) · [Source archive](https://github.com/Evilchuck666/SabreBat/releases/download/v0.2.1/sabrebat-0.2.1.tar.gz) · [All downloads](https://github.com/Evilchuck666/SabreBat/releases/latest) |
 
 [Release notes](https://github.com/Evilchuck666/SabreBat/releases/latest) · [SHA256SUMS.txt](https://github.com/Evilchuck666/SabreBat/releases/latest/download/SHA256SUMS.txt)
 
