@@ -16,10 +16,10 @@ class LevelTests(unittest.TestCase):
             20: ("orange", "normal"), 11: ("orange", "normal"),
             10: ("red", "critical"), 0: ("red", "critical"),
         }
-        for percent, (colour, urgency) in cases.items():
+        for percent, (color, urgency) in cases.items():
             with self.subTest(percent=percent):
-                got_colour, _label, got_urgency = notify.level(percent)
-                self.assertEqual(got_colour, notify.NORD[colour])
+                got_color, _label, got_urgency = notify.level(percent)
+                self.assertEqual(got_color, notify.NORD[color])
                 self.assertEqual(got_urgency, urgency)
 
 
