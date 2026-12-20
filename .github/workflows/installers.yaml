@@ -1,0 +1,113 @@
+name: Test install script
+
+# Checks site/install.sh and runs it the way the documented one-liner does (the script
+# read from stdin, as with 'curl ... | sh') on Ubuntu, which takes the PyPI path, and in
+# an Arch Linux container without an AUR helper, which builds the AUR package with
+# makepkg. It installs the latest published release, so the weekly run also catches
+# breakage outside this repository (the AUR, PyPI, uv, the Arch mirrors). Run it by
+# hand after a release:
+#   gh workflow run installers.yaml -R Evilchuck666/SabreBat
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/install.sh'
+      - '.github/workflows/installers.yaml'
+  pull_request:
+    paths:
+      - 'site/install.sh'
+      - '.github/workflows/installers.yaml'
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# The JavaScript actions below run on Node 24.
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+
+concurrency:
+  group: installers-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Check the script
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: ASCII only
+        shell: bash
+        run: |
+          if LC_ALL=C grep -nP '[^\x00-\x7F]' site/install.sh; then
+            echo "::error::The install script must be ASCII only."
+            exit 1
+          fi
+
+      - name: Check install.sh
+        run: |
+          sh -n site/install.sh
+          shellcheck -s sh site/install.sh
+
+  # Other distributions: the PyPI package with uv, the desktop entry, the icon and,
+  # with the runner's passwordless sudo, the udev rule.
+  install-ubuntu:
+    name: Install (ubuntu-24.04)
+    needs: lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Run install.sh
+        run: sh < site/install.sh
+
+      - name: Check the files and run SabreBat
+        run: |
+          entry="$HOME/.local/share/applications/sabre-bat.desktop"
+          test -f "$entry"
+          test -s "$HOME/.local/share/icons/hicolor/scalable/apps/sabrebat.svg"
+          grep -qF 'ATTRS{idProduct}=="2b2a"' /etc/udev/rules.d/70-sabrebat.rules
+          "$(sed -n 's/^TryExec=//p' "$entry")" --version
+
+  # Arch Linux without an AUR helper: install.sh builds the AUR package with makepkg.
+  install-arch:
+    name: Install (Arch Linux, makepkg)
+    needs: lint
+    runs-on: ubuntu-24.04
+    container: archlinux:base-devel
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # makepkg refuses root, and the script asks sudo for pacman.
+      - name: Add a user with sudo
+        run: |
+          pacman -Syu --noconfirm --needed sudo
+          useradd -m player
+          echo 'player ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/player
+
+      - name: Run install.sh
+        run: su player -c "sh < '$GITHUB_WORKSPACE/site/install.sh'"
+
+      - name: Check the package and run SabreBat
+        run: |
+          pacman -Q sabrebat
+          test -f /usr/lib/udev/rules.d/70-sabrebat.rules
+          test -f /usr/share/applications/sabre-bat.desktop
+          test -f /usr/share/icons/hicolor/scalable/apps/sabrebat.svg
+          su player -c 'sabre-bat --version'
