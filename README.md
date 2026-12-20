@@ -38,6 +38,33 @@ The notification on a Nord-themed dunst: the icon fills up and changes color wit
 
 ## 📥 Download
 
+### ⚡ Quick install
+
+One command installs the latest SabreBat on GNU/Linux, with its udev rule and an
+entry in your application menu. In a terminal:
+
+```bash
+curl -fsSL https://evilchuck666.github.io/SabreBat/install.sh | sh
+# or: wget -qO- https://evilchuck666.github.io/SabreBat/install.sh | sh
+```
+
+What the script installs:
+
+- **Arch Linux and derivatives:** the `sabrebat` AUR package, with your AUR
+  helper (paru, yay, pikaur or trizen) or with `makepkg`.
+- **Other distributions:** the PyPI package with [uv](https://docs.astral.sh/uv/),
+  the desktop entry and the icon in your home folder, and the udev rule in
+  `/etc/udev/rules.d`, with sudo. If `notify-send` is missing, the script tells
+  you how to install it.
+
+Then unplug the receiver and plug it back in, so the udev rule applies. Run the
+command again to update. You can read [install.sh](site/install.sh) before
+running it.
+
+### 📦 Manual download
+
+To install SabreBat yourself, pick a channel:
+
 | Channel | Package |
 | --- | --- |
 | Arch Linux (AUR) | [sabrebat](https://aur.archlinux.org/packages/sabrebat) |
@@ -82,7 +109,8 @@ sabre-bat
 
 ### 🔓 udev rule
 
-The AUR package installs it. With any other installation, create
+The AUR package and the [quick install](#-quick-install) install it. With any other
+installation, create
 `/etc/udev/rules.d/70-sabrebat.rules` with the content of
 [`data/70-sabrebat.rules`](data/70-sabrebat.rules):
 
@@ -146,8 +174,9 @@ the notification too.
 ### Launcher and shortcuts
 
 The desktop entry **Sabre v2 Pro Battery** runs `sabre-bat --notify`, so it shows up in rofi
-(`rofi -show drun`) and in application menus. With a pip installation, copy
-[`data/sabre-bat.desktop`](data/sabre-bat.desktop) to `~/.local/share/applications/`.
+(`rofi -show drun`) and in application menus. The AUR package and the quick install add it;
+with a pip installation, copy [`data/sabre-bat.desktop`](data/sabre-bat.desktop) to
+`~/.local/share/applications/`.
 
 To check the battery from a keyboard shortcut, bind `sabre-bat --notify` in your window
 manager, and for a status bar module use `sabre-bat --quiet`.

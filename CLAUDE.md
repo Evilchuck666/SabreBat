@@ -40,7 +40,7 @@ All code lives in `src/sabrebat/`. `__init__.py` re-exports `cli.main` and reads
 | `daemon.py` | `--daemon`. `alert_for()` applies the rule (low only on battery, high only while charging); `Watcher` decides when an alert is due (first of an episode, then every `remind` seconds; plugging/unplugging the cable resets the episode); `run()` loops reading, alerting and logging changes to stderr. Read errors are logged, never notified. |
 | `cli.py`    | argparse; `-q`, `-n` and `-D` are mutually exclusive; `--low`, `--high`, `--interval`, `--remind` are validated only with `-D` (defaults in `daemon.py`). Imports `notify` only when notifying. Exit 1 on `DeviceError` (also shown as a notification with `-n`) or when `notify-send` fails; the daemon exits 0 on Ctrl+C. |
 
-Packaging data lives in `data/`: the udev rule, `sabre-bat.desktop` (`Exec=sabre-bat --notify`, `Icon=sabrebat`) and `sabrebat.svg`. Only `arch/PKGBUILD` installs them; the wheel ships just the Python package.
+Packaging data lives in `data/`: the udev rule, `sabre-bat.desktop` (`Exec=sabre-bat --notify`, `Icon=sabrebat`) and `sabrebat.svg`. `arch/PKGBUILD` installs them, and so does `site/install.sh` on distributions that are not Arch-based (it installs the PyPI package with uv, then downloads them from the release tag); the wheel ships just the Python package. `.github/workflows/installers.yaml` runs `site/install.sh` on Ubuntu and in an Arch Linux container, on pushes that change it and weekly.
 
 **Gotchas:**
 - **Only send command `0x04`.** In this protocol family other commands write the settings memory (`0x07`) or factory-reset the mouse (`0x09`); packets with a wrong checksum are rejected with status `0x01`, which is how the format was worked out. See TECHNICAL_GUIDE.md.

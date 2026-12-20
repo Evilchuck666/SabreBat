@@ -125,6 +125,12 @@ or the error changes, and when it shows an alert. It stops on Ctrl+C (exit statu
 
 ## Installing from source
 
+Without a checkout, `site/install.sh` (served by the project page, see
+[Quick install](README.md#-quick-install)) installs the `sabrebat` AUR package on Arch Linux and
+derivatives. On other distributions it installs the PyPI package with uv and copies the udev
+rule (with sudo), the desktop entry and the icon from `data/` at the tag of the installed
+release.
+
 ### Building and installing the wheel
 
 ```bash

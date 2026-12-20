@@ -38,9 +38,10 @@ jobs:
           test -s site/index.html
           test -s site/styles.css
           test -f site/.nojekyll
-          test "$(find site -type f | wc -l)" -eq 5
+          test "$(find site -type f | wc -l)" -eq 6
           test -s site/favicon.svg
           test -s site/assets/screenshots/notification.png
+          test -s site/install.sh
 
   # Upload and deploy in separate jobs, as in GitHub's own Pages workflow. In one job,
   # deploy-pages can look for the artifact before the artifact list shows it ("No
